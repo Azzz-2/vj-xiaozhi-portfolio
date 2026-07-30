@@ -66,6 +66,7 @@ interface ExecutionContext {
 }
 
 const mediaKeys = new Map([
+  ["/media/showreel.mp4", "showreel.mp4"],
   ["/media/live-01-full.mp4", "live-01-full.mp4"],
   ["/media/live-02-full.mp4", "live-02-full.mp4"],
 ]);
