@@ -49,6 +49,8 @@ const mediaKeys = new Map([
   ["/media/showreel.mp4", "showreel.mp4"],
   ["/media/live-01-full.mp4", "live-01-full.mp4"],
   ["/media/live-02-full.mp4", "live-02-full.mp4"],
+  ["/media/live-01-web.mp4", "live-01-full.mp4"],
+  ["/media/live-02-web.mp4", "live-02-full.mp4"],
 ]);
 
 function parseRange(value: string | null, size: number): R2Range | null {
