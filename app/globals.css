@@ -299,7 +299,7 @@ main[data-energy="boost"] {
 
 .hero-photo-image {
   animation: hero-drift 14s ease-in-out infinite alternate;
-  background-image: url("/media/live-photo-01.jpg");
+  background-image: var(--hero-image);
   background-position: center 46%;
   background-size: cover;
   filter: contrast(1.18) saturate(1.16);
@@ -381,29 +381,89 @@ main[data-energy="boost"] .motion-marquee > div {
 }
 
 .hero h1 {
-  font-family: Impact, "Arial Black", "Microsoft YaHei", sans-serif;
+  align-items: center;
+  display: flex;
   font-size: clamp(6rem, 17vw, 16rem);
-  font-stretch: condensed;
-  font-weight: 900;
-  letter-spacing: -0.09em;
+  gap: 0.08em;
+  justify-content: center;
   line-height: 0.78;
   margin: 0;
-  text-indent: -0.07em;
-  text-shadow:
-    0.04em 0 0 rgba(255, 42, 191, 0.34),
-    -0.035em 0 0 rgba(125, 249, 255, 0.3);
   text-transform: uppercase;
 }
 
-.split-title {
-  display: inline-flex;
+.hero-title-vj,
+.hero-title-divider,
+.hero-title-name {
+  display: inline-block;
+  position: relative;
 }
 
-.split-character {
-  animation: character-rise 880ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(180ms + var(--character-index) * 65ms);
-  display: inline-block;
+.hero-title-vj {
+  -webkit-text-stroke: 0.012em var(--paper);
+  animation: title-slam 900ms 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  color: transparent;
+  filter:
+    drop-shadow(0.035em 0 var(--magenta))
+    drop-shadow(-0.028em 0 var(--cyan));
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-stretch: condensed;
+  font-weight: 900;
+  letter-spacing: -0.075em;
+  padding-right: 0.03em;
   transform-origin: center bottom;
+}
+
+.hero-title-vj::after {
+  background: var(--paper);
+  bottom: 0.07em;
+  color: var(--ink);
+  content: "LIVE";
+  font-family: "Courier New", monospace;
+  font-size: 0.055em;
+  font-weight: 900;
+  left: 0.15em;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  padding: 0.38em 0.48em 0.3em;
+  position: absolute;
+}
+
+.hero-title-divider {
+  animation: title-divider 780ms 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  color: var(--cyan);
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 0.54em;
+  text-shadow: 0 0 0.45em color-mix(in srgb, var(--cyan) 68%, transparent);
+  transform: rotate(12deg) skewX(-10deg);
+}
+
+.hero-title-name {
+  animation: title-name 860ms 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: var(--cyan);
+  box-shadow:
+    0.055em 0.055em 0 var(--magenta),
+    -0.035em -0.035em 0 var(--blue),
+    0 0 0.32em color-mix(in srgb, var(--cyan) 22%, transparent);
+  color: var(--ink);
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 0.58em;
+  font-weight: 1000;
+  letter-spacing: -0.13em;
+  line-height: 0.93;
+  padding: 0.11em 0.24em 0.13em 0.14em;
+  transform: rotate(-2deg) skewX(-7deg);
+  transform-origin: center;
+}
+
+.hero-title-name::after {
+  -webkit-text-stroke: 0.018em var(--paper);
+  color: transparent;
+  content: attr(data-text);
+  inset: 0;
+  padding: inherit;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(0.055em, -0.04em);
 }
 
 .hero-title-line {
@@ -575,7 +635,7 @@ main[data-energy="boost"] .motion-marquee > div {
 
 .showreel-frame video {
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   width: 100%;
 }
 
@@ -705,7 +765,7 @@ main[data-energy="boost"] .motion-marquee > div {
 }
 
 .film-media {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background: #08080a;
   border: 1px solid var(--line);
   overflow: hidden;
@@ -714,7 +774,7 @@ main[data-energy="boost"] .motion-marquee > div {
 
 .film-media video {
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition:
     filter 500ms ease,
     transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -821,7 +881,7 @@ main[data-energy="boost"] .motion-marquee > div {
 }
 
 .live-photo-wrap {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   position: relative;
 }
@@ -1294,16 +1354,43 @@ footer {
   }
 }
 
-@keyframes character-rise {
+@keyframes title-slam {
   0% {
-    filter: blur(14px);
+    filter: blur(14px) drop-shadow(0.1em 0 var(--magenta));
     opacity: 0;
-    transform: translateY(0.7em) rotateX(-80deg);
+    transform: translate3d(-0.18em, 0.5em, 0) scaleX(1.18) skewX(-9deg);
+  }
+  100% {
+    filter:
+      blur(0)
+      drop-shadow(0.035em 0 var(--magenta))
+      drop-shadow(-0.028em 0 var(--cyan));
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1) skewX(0);
+  }
+}
+
+@keyframes title-divider {
+  0% {
+    opacity: 0;
+    transform: rotate(12deg) skewX(-10deg) scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(12deg) skewX(-10deg) scaleY(1);
+  }
+}
+
+@keyframes title-name {
+  0% {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translate3d(0.22em, -0.32em, 0) rotate(7deg) skewX(-14deg) scale(1.18);
   }
   100% {
     filter: blur(0);
     opacity: 1;
-    transform: translateY(0) rotateX(0);
+    transform: translate3d(0, 0, 0) rotate(-2deg) skewX(-7deg) scale(1);
   }
 }
 
@@ -1495,6 +1582,21 @@ footer {
     display: none;
   }
 
+  .visual-controls {
+    bottom: auto;
+    left: 1rem;
+    padding: 0.55rem 0.7rem;
+    position: absolute;
+    right: 1rem;
+    top: 4.4rem;
+    transform: none;
+    width: auto;
+  }
+
+  .visual-controls button {
+    font-size: 0.5rem;
+  }
+
   .site-header {
     padding-top: 1rem;
   }
@@ -1524,8 +1626,19 @@ footer {
   }
 
   .hero h1 {
-    font-size: clamp(5.2rem, 23vw, 8rem);
-    line-height: 0.84;
+    font-size: clamp(4.5rem, 21vw, 7.4rem);
+    gap: 0.06em;
+    line-height: 0.82;
+  }
+
+  .hero-title-vj::after {
+    bottom: 0.04em;
+    font-size: 0.07em;
+  }
+
+  .hero-title-name {
+    font-size: 0.61em;
+    padding-right: 0.28em;
   }
 
   .hero-title-line {
@@ -1552,7 +1665,7 @@ footer {
   }
 
   .showreel-frame {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 16 / 9;
   }
 
   .showreel-frame video {
@@ -1560,7 +1673,7 @@ footer {
   }
 
   .film-media {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
   }
 
   .film-caption {
@@ -1572,7 +1685,7 @@ footer {
   }
 
   .live-photo-wrap {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 
   .live-photo-wrap img {

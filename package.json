@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build && node scripts/remove-external-media.mjs",
-    "build:github": "next build",
+    "build:github": "node scripts/build-github.mjs",
     "start": "vinext start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern out --ignore-pattern work --ignore-pattern .vinext",

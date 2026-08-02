@@ -44,6 +44,7 @@ test("keeps the GitHub Pages export isolated from the Sites fallback", async () 
     nextConfig,
     githubTsconfig,
     packageJson,
+    githubBuild,
     worker,
     mediaCleanup,
     cname,
@@ -55,6 +56,7 @@ test("keeps the GitHub Pages export isolated from the Sites fallback", async () 
       readFile(new URL("../next.config.ts", import.meta.url), "utf8"),
       readFile(new URL("../tsconfig.github.json", import.meta.url), "utf8"),
       readFile(new URL("../package.json", import.meta.url), "utf8"),
+      readFile(new URL("../scripts/build-github.mjs", import.meta.url), "utf8"),
       readFile(new URL("../worker/index.ts", import.meta.url), "utf8"),
       readFile(
         new URL("../scripts/remove-external-media.mjs", import.meta.url),
@@ -68,18 +70,23 @@ test("keeps the GitHub Pages export isolated from the Sites fallback", async () 
     layout,
     /metadataBase:\s*new URL\(siteUrl\)/,
   );
-  assert.match(layout, /https:\/\/visual\.azzz4333\.top/);
+  assert.match(layout, /https:\/\/azzz4333\.top\/visual\//);
   assert.doesNotMatch(layout, /next\/headers|generateMetadata/);
   assert.match(page, /\/media\/live-01-web\.mp4/);
   assert.match(page, /\/media\/live-02-web\.mp4/);
   assert.doesNotMatch(page, /\/media\/live-0[12]-full\.mp4/);
   assert.match(nextConfig, /npm_lifecycle_event === "build:github"/);
   assert.match(nextConfig, /output:\s*isGitHubPagesBuild \? "export"/);
+  assert.match(nextConfig, /basePath:\s*isGitHubPagesBuild \? "\/visual"/);
   assert.match(nextConfig, /tsconfig\.github\.json/);
   assert.match(githubTsconfig, /"worker"/);
   assert.match(githubTsconfig, /"db"/);
   assert.match(packageJson, /"build": "vinext build/);
-  assert.match(packageJson, /"build:github": "next build"/);
+  assert.match(
+    packageJson,
+    /"build:github": "node scripts\/build-github\.mjs"/,
+  );
+  assert.match(githubBuild, /NEXT_PUBLIC_BASE_PATH:\s*"\/visual"/);
   assert.match(
     worker,
     /\["\/media\/live-01-web\.mp4", "live-01-full\.mp4"\]/,

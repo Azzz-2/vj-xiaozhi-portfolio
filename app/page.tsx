@@ -2,6 +2,9 @@
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const assetPath = (path: string) => `${basePath}${path}`;
+
 const navItems = [
   { label: "影像", href: "#films" },
   { label: "现场", href: "#live" },
@@ -14,8 +17,8 @@ const liveFilms = [
     number: "01",
     title: "LIVE VISUAL / APR.24",
     subtitle: "现场视觉片段",
-    src: "/media/live-01-web.mp4",
-    poster: "/media/live-01.jpg",
+    src: assetPath("/media/live-01-web.mp4"),
+    poster: assetPath("/media/live-01.jpg"),
     accent: "MAGENTA → RED",
     duration: "15:02 / FULL SET",
   },
@@ -23,28 +26,19 @@ const liveFilms = [
     number: "02",
     title: "LIVE VISUAL / APR.26",
     subtitle: "现场视觉片段",
-    src: "/media/live-02-web.mp4",
-    poster: "/media/live-02.jpg",
+    src: assetPath("/media/live-02-web.mp4"),
+    poster: assetPath("/media/live-02.jpg"),
     accent: "BLUE → CYAN",
     duration: "15:00 / FULL SET",
   },
 ];
 
-function SplitTitle({ text }: { text: string }) {
-  return (
-    <span className="split-title" aria-label={text}>
-      {Array.from(text).map((character, index) => (
-        <span
-          aria-hidden="true"
-          className="split-character"
-          key={`${character}-${index}`}
-          style={{ "--character-index": index } as CSSProperties}
-        >
-          {character === " " ? "\u00A0" : character}
-        </span>
-      ))}
-    </span>
-  );
+function pauseOtherVideos(activeVideo: HTMLVideoElement | null) {
+  if (!activeVideo) return;
+
+  document.querySelectorAll<HTMLVideoElement>("video").forEach((video) => {
+    if (video !== activeVideo && !video.paused) video.pause();
+  });
 }
 
 function LiveFilm({
@@ -70,6 +64,11 @@ function LiveFilm({
       video.pause();
       setIsPlaying(false);
     }
+  };
+
+  const handlePlay = () => {
+    pauseOtherVideos(videoRef.current);
+    setIsPlaying(true);
   };
 
   const updateSpotlight = (event: React.PointerEvent<HTMLElement>) => {
@@ -102,7 +101,7 @@ function LiveFilm({
           src={film.src}
           onEnded={() => setIsPlaying(false)}
           onPause={() => setIsPlaying(false)}
-          onPlay={() => setIsPlaying(true)}
+          onPlay={handlePlay}
         />
         <button
           aria-label={isPlaying ? `暂停 ${film.title}` : `播放 ${film.title}`}
@@ -199,6 +198,25 @@ export default function Home() {
     };
   }, []);
 
+  useEffect(() => {
+    const video = showreelRef.current;
+    if (!video) return;
+
+    const playbackObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    playbackObserver.observe(video);
+    return () => playbackObserver.disconnect();
+  }, []);
+
   const toggleShowreelSound = async () => {
     const video = showreelRef.current;
     if (!video) return;
@@ -266,7 +284,14 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-photo" aria-hidden="true">
-          <div className="hero-photo-image" />
+          <div
+            className="hero-photo-image"
+            style={
+              {
+                "--hero-image": `url("${assetPath("/media/live-photo-01.jpg")}")`,
+              } as CSSProperties
+            }
+          />
           <div className="hero-photo-grid" />
         </div>
 
@@ -284,8 +309,20 @@ export default function Home() {
 
         <div className="hero-title-wrap">
           <p className="hero-kicker">LIVE VISUAL ARTIST</p>
-          <h1 id="hero-title">
-            <SplitTitle text="VJ 小志" />
+          <h1 aria-label="VJ 小志" id="hero-title">
+            <span aria-hidden="true" className="hero-title-vj">
+              VJ
+            </span>
+            <span aria-hidden="true" className="hero-title-divider">
+              /
+            </span>
+            <span
+              aria-hidden="true"
+              className="hero-title-name"
+              data-text="小志"
+            >
+              小志
+            </span>
           </h1>
           <div className="hero-title-line">
             <span>MAKE</span>
@@ -341,14 +378,14 @@ export default function Home() {
         <div className="showreel-frame reveal" data-reveal>
           <video
             aria-label="VJ 小志 Demo 视频"
-            autoPlay
             loop
             muted
             playsInline
-            poster="/media/showreel.jpg"
-            preload="metadata"
+            poster={assetPath("/media/showreel.jpg")}
+            preload="none"
             ref={showreelRef}
-            src="/media/showreel.mp4"
+            src={assetPath("/media/showreel.mp4")}
+            onPlay={() => pauseOtherVideos(showreelRef.current)}
           />
           <div className="showreel-frame-line" aria-hidden="true" />
           <span className="showreel-label">DEMO / 00:11</span>
@@ -389,7 +426,7 @@ export default function Home() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               alt="VJ 小志参与的现场演出，大屏幕播放人物视觉，舞台和观众区被蓝色与橙色灯光包围"
-              src="/media/live-photo-01.jpg"
+              src={assetPath("/media/live-photo-01.jpg")}
             />
             <div className="photo-chromatic" aria-hidden="true" />
           </div>
