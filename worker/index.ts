@@ -53,6 +53,21 @@ const mediaKeys = new Map([
   ["/media/live-02-web.mp4", "live-02-full.mp4"],
 ]);
 
+const mediaFallbackUrls = new Map([
+  [
+    "/media/showreel.mp4",
+    "https://raw.githubusercontent.com/Azzz-2/vj-xiaozhi-portfolio/main/public/media/showreel.mp4",
+  ],
+  [
+    "/media/live-01-web.mp4",
+    "https://raw.githubusercontent.com/Azzz-2/vj-xiaozhi-portfolio/main/public/media/live-01-web.mp4",
+  ],
+  [
+    "/media/live-02-web.mp4",
+    "https://raw.githubusercontent.com/Azzz-2/vj-xiaozhi-portfolio/main/public/media/live-02-web.mp4",
+  ],
+]);
+
 function parseRange(value: string | null, size: number): R2Range | null {
   if (!value) return null;
 
@@ -88,9 +103,32 @@ async function serveMedia(
   request: Request,
   env: Env,
   key: string,
+  fallbackUrl?: string,
 ): Promise<Response> {
   const metadata = await env.MEDIA.head(key);
-  if (!metadata) return new Response("Not found", { status: 404 });
+  if (!metadata) {
+    if (!fallbackUrl) return new Response("Not found", { status: 404 });
+
+    const upstreamHeaders = new Headers();
+    const range = request.headers.get("range");
+    if (range) upstreamHeaders.set("Range", range);
+
+    const upstream = await fetch(fallbackUrl, {
+      headers: upstreamHeaders,
+      method: request.method,
+      redirect: "follow",
+    });
+    const headers = new Headers(upstream.headers);
+    headers.set("Accept-Ranges", "bytes");
+    headers.set("Cache-Control", "public, max-age=86400");
+    headers.set("Content-Type", "video/mp4");
+    headers.delete("Content-Disposition");
+
+    return new Response(request.method === "HEAD" ? null : upstream.body, {
+      headers,
+      status: upstream.status,
+    });
+  }
 
   const requestedRange = parseRange(
     request.headers.get("range"),
@@ -148,7 +186,12 @@ const worker = {
 
     const mediaKey = mediaKeys.get(url.pathname);
     if (mediaKey && (request.method === "GET" || request.method === "HEAD")) {
-      return serveMedia(request, env, mediaKey);
+      return serveMedia(
+        request,
+        env,
+        mediaKey,
+        mediaFallbackUrls.get(url.pathname),
+      );
     }
 
     if (url.pathname === "/_vinext/image") {
