@@ -32,6 +32,11 @@ test("server-renders the current VJ portfolio", async () => {
   assert.match(html, /VJ 小志/);
   assert.match(html, /徐志杰/);
   assert.match(html, /LIVE VISUAL ARTIST/);
+  assert.match(html, /徐志杰 \/ 21/);
+  assert.match(html, /3 YEARS EXPERIENCE/);
+  assert.match(html, /profile\/profile-01\.jpg/);
+  assert.match(html, /azzz4333/);
+  assert.match(html, /tel:19230567541/);
   assert.match(html, /live-01-web\.mp4/);
   assert.match(html, /live-02-web\.mp4/);
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/);

@@ -298,12 +298,12 @@ export default function Home() {
         <div className="hero-meta hero-meta-left">
           <span>VISUAL PERFORMANCE</span>
           <span>LIVE EXPERIENCE</span>
-          <span>2024—2026</span>
+          <span>2023—2026</span>
         </div>
 
         <div className="hero-meta hero-meta-right">
-          <span>徐志杰 / 20</span>
-          <span>2 YEARS EXPERIENCE</span>
+          <span>徐志杰 / 21</span>
+          <span>3 YEARS EXPERIENCE</span>
           <span>CHINA</span>
         </div>
 
@@ -454,23 +454,22 @@ export default function Home() {
         </div>
 
         <div className="about-grid">
-          <div className="profile-placeholder reveal" data-reveal>
-            <div className="placeholder-orbit" aria-hidden="true" />
-            <span className="placeholder-number">PORTRAIT / 01</span>
-            <div className="placeholder-person" aria-hidden="true">
-              <i />
-              <b />
-            </div>
-            <div className="placeholder-copy">
-              <span>PERSONAL PORTRAIT</span>
-              <small>个人形象照预留位置</small>
-            </div>
-          </div>
+          <figure className="profile-portrait reveal" data-reveal>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetPath("/profile/profile-01.jpg")}
+              alt="VJ 小志徐志杰的个人照片"
+            />
+            <figcaption className="profile-portrait-label">
+              <span>PORTRAIT / 01</span>
+              <small>VJ XIAOZHI / 2026</small>
+            </figcaption>
+          </figure>
 
           <div className="profile-copy reveal" data-reveal>
             <p className="profile-lead">
-              我是徐志杰，艺名 VJ 小志，20
-              岁。两年现场工作经验，专注于让视觉跟随音乐变化，并在真实空间中形成完整情绪。
+              我是徐志杰，艺名 VJ 小志，21
+              岁。三年现场工作经验，专注于让视觉跟随音乐变化，并在真实空间中形成完整情绪。
             </p>
             <p>
               我的工作不是简单地播放素材，而是根据节奏、灯光和现场气氛做出即时选择。画面需要有冲击力，也需要给音乐留下呼吸。
@@ -487,11 +486,11 @@ export default function Home() {
               </div>
               <div>
                 <dt>经验</dt>
-                <dd>2 YEARS</dd>
+                <dd>3 YEARS</dd>
               </div>
               <div>
                 <dt>年龄</dt>
-                <dd>20</dd>
+                <dd>21</dd>
               </div>
             </dl>
           </div>
@@ -521,8 +520,17 @@ export default function Home() {
         <div className="contact-action reveal" data-reveal>
           <div className="contact-reserved">
             <span>CONTACT CHANNEL</span>
-            <p>联系方式预留</p>
-            <small>后续可添加微信、邮箱或社交账号</small>
+            <div className="contact-list">
+              <div>
+                <small>WECHAT / 微信</small>
+                <p>azzz4333</p>
+              </div>
+              <a href="tel:19230567541">
+                <small>PHONE / 电话</small>
+                <p>192 3056 7541</p>
+              </a>
+            </div>
+            <small>合作邀约 / 现场视觉演出</small>
           </div>
           <a className="magnetic-link" href="#top">
             <span>BACK TO TOP</span>
