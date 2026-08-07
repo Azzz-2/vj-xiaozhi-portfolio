@@ -19,7 +19,6 @@ const liveFilms = [
     subtitle: "现场视觉片段",
     src: assetPath("/media/live-01-web.mp4"),
     poster: assetPath("/media/live-01.jpg"),
-    accent: "MAGENTA → RED",
     duration: "15:02 / FULL SET",
   },
   {
@@ -28,7 +27,6 @@ const liveFilms = [
     subtitle: "现场视觉片段",
     src: assetPath("/media/live-02-web.mp4"),
     poster: assetPath("/media/live-02.jpg"),
-    accent: "BLUE → CYAN",
     duration: "15:00 / FULL SET",
   },
 ];
@@ -112,7 +110,6 @@ function LiveFilm({
           <span>{isPlaying ? "PAUSE" : "PLAY WITH SOUND"}</span>
           <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
         </button>
-        <div className="film-scanline" aria-hidden="true" />
       </div>
 
       <div className="film-caption">
@@ -123,7 +120,6 @@ function LiveFilm({
             {film.subtitle} · {film.duration}
           </p>
         </div>
-        <span className="film-accent">{film.accent}</span>
       </div>
     </article>
   );
@@ -132,46 +128,8 @@ function LiveFilm({
 export default function Home() {
   const showreelRef = useRef<HTMLVideoElement>(null);
   const [showreelMuted, setShowreelMuted] = useState(true);
-  const [theme, setTheme] = useState<"cyan" | "magenta" | "acid">("cyan");
-  const [energyBoost, setEnergyBoost] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const handlePointerMove = (event: PointerEvent) => {
-      root.style.setProperty("--pointer-x", `${event.clientX}px`);
-      root.style.setProperty("--pointer-y", `${event.clientY}px`);
-      root.style.setProperty(
-        "--pointer-ratio-x",
-        `${(event.clientX / window.innerWidth - 0.5).toFixed(3)}`,
-      );
-      root.style.setProperty(
-        "--pointer-ratio-y",
-        `${(event.clientY / window.innerHeight - 0.5).toFixed(3)}`,
-      );
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      const burst = document.createElement("span");
-      burst.className = "click-burst";
-      burst.style.left = `${event.clientX}px`;
-      burst.style.top = `${event.clientY}px`;
-
-      for (let index = 0; index < 10; index += 1) {
-        const particle = document.createElement("i");
-        particle.style.setProperty("--particle-index", `${index}`);
-        particle.style.setProperty(
-          "--particle-distance",
-          `${32 + (index % 4) * 12}px`,
-        );
-        burst.appendChild(particle);
-      }
-
-      document.body.appendChild(burst);
-      window.setTimeout(() => burst.remove(), 760);
-    };
-
     const revealElements = Array.from(
       document.querySelectorAll<HTMLElement>("[data-reveal]"),
     );
@@ -188,13 +146,9 @@ export default function Home() {
     );
 
     revealElements.forEach((element) => observer.observe(element));
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerdown", handlePointerDown);
     };
   }, []);
 
@@ -228,40 +182,7 @@ export default function Home() {
   };
 
   return (
-    <main
-      data-energy={energyBoost ? "boost" : "normal"}
-      data-theme={theme}
-      id="top"
-    >
-      <div className="pointer-light" aria-hidden="true" />
-
-      <aside className="visual-controls" aria-label="页面视觉控制">
-        <span>VISUAL MODE</span>
-        <div>
-          {(["cyan", "magenta", "acid"] as const).map((color) => (
-            <button
-              aria-label={`切换为 ${color} 配色`}
-              aria-pressed={theme === color}
-              className={theme === color ? "is-active" : ""}
-              key={color}
-              onClick={() => setTheme(color)}
-              type="button"
-            >
-              <i />
-              {color}
-            </button>
-          ))}
-        </div>
-        <button
-          aria-pressed={energyBoost}
-          className={energyBoost ? "energy-button is-active" : "energy-button"}
-          onClick={() => setEnergyBoost((current) => !current)}
-          type="button"
-        >
-          ENERGY {energyBoost ? "MAX" : "NORMAL"}
-        </button>
-      </aside>
-
+    <main id="top">
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="返回首页">
           <span>VJ</span>
@@ -296,15 +217,7 @@ export default function Home() {
         </div>
 
         <div className="hero-meta hero-meta-left">
-          <span>VISUAL PERFORMANCE</span>
-          <span>LIVE EXPERIENCE</span>
-          <span>2023—2026</span>
-        </div>
-
-        <div className="hero-meta hero-meta-right">
-          <span>徐志杰 / 21</span>
-          <span>3 YEARS EXPERIENCE</span>
-          <span>CHINA</span>
+          <span>LIVE VISUAL / 2023—2026</span>
         </div>
 
         <div className="hero-title-wrap">
@@ -324,12 +237,6 @@ export default function Home() {
               小志
             </span>
           </h1>
-          <div className="hero-title-line">
-            <span>MAKE</span>
-            <span>THE</span>
-            <span className="hero-title-outline">NIGHT</span>
-            <span>MOVE.</span>
-          </div>
         </div>
 
         <div className="hero-bottom">
@@ -337,42 +244,13 @@ export default function Home() {
             <span>向下探索</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <p>
-            用节奏、光影与画面建立现场情绪
-            <br />
-            为音乐创造可被看见的能量。
-          </p>
         </div>
       </section>
-
-      <div className="motion-marquee" aria-hidden="true">
-        <div>
-          <span>LIVE VISUAL</span>
-          <i />
-          <span>REAL-TIME ENERGY</span>
-          <i />
-          <span>VJ XIAOZHI</span>
-          <i />
-          <span>LIVE VISUAL</span>
-          <i />
-          <span>REAL-TIME ENERGY</span>
-          <i />
-          <span>VJ XIAOZHI</span>
-          <i />
-        </div>
-      </div>
 
       <section className="showreel-section" id="films">
         <div className="section-heading reveal" data-reveal>
           <span className="section-index">01 / SHOWREEL</span>
-          <h2>
-            动效是语言，
-            <br />
-            现场是答案。
-          </h2>
-          <p>
-            一段短 Demo，展示画面在真实空间、灯光和人群中的即时反应。
-          </p>
+          <h2>Demo</h2>
         </div>
 
         <div className="showreel-frame reveal" data-reveal>
@@ -387,7 +265,6 @@ export default function Home() {
             src={assetPath("/media/showreel.mp4")}
             onPlay={() => pauseOtherVideos(showreelRef.current)}
           />
-          <div className="showreel-frame-line" aria-hidden="true" />
           <span className="showreel-label">DEMO / 00:11</span>
           <button
             aria-label={showreelMuted ? "开启 Demo 声音" : "关闭 Demo 声音"}
@@ -409,10 +286,7 @@ export default function Home() {
       <section className="live-section" id="live">
         <div className="section-heading compact reveal" data-reveal>
           <span className="section-index">02 / LIVE ARCHIVE</span>
-          <h2>现场切片</h2>
-          <p>
-            两段完整现场录像，均保留声音、播放进度与全屏控制。点击播放后会直接开启现场声音。
-          </p>
+          <h2>现场录像</h2>
         </div>
 
         <div className="film-grid">
@@ -438,19 +312,9 @@ export default function Home() {
       </section>
 
       <section className="about-section" id="about">
-        <div className="about-motion" aria-hidden="true">
-          <i className="about-orb about-orb-one" />
-          <i className="about-orb about-orb-two" />
-          <i className="about-scan" />
-          <i className="about-grid-motion" />
-        </div>
         <div className="about-intro reveal" data-reveal>
           <span className="section-index">03 / PROFILE</span>
-          <h2>
-            我让音乐
-            <br />
-            <span>拥有形状。</span>
-          </h2>
+          <h2>关于</h2>
         </div>
 
         <div className="about-grid">
@@ -468,22 +332,10 @@ export default function Home() {
 
           <div className="profile-copy reveal" data-reveal>
             <p className="profile-lead">
-              我是徐志杰，艺名 VJ 小志，21
-              岁。三年现场工作经验，专注于让视觉跟随音乐变化，并在真实空间中形成完整情绪。
-            </p>
-            <p>
-              我的工作不是简单地播放素材，而是根据节奏、灯光和现场气氛做出即时选择。画面需要有冲击力，也需要给音乐留下呼吸。
+              徐志杰 / VJ 小志
             </p>
 
             <dl className="profile-facts">
-              <div>
-                <dt>艺名</dt>
-                <dd>VJ 小志</dd>
-              </div>
-              <div>
-                <dt>姓名</dt>
-                <dd>徐志杰</dd>
-              </div>
               <div>
                 <dt>经验</dt>
                 <dd>3 YEARS</dd>
@@ -497,24 +349,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="statement-section" aria-label="个人理念">
-        <p className="statement-top reveal" data-reveal>
-          VISUALS SHOULD NOT JUST BE SEEN.
-        </p>
-        <p className="statement-main reveal" data-reveal>
-          THEY SHOULD
-          <span>BE FELT.</span>
-        </p>
-      </section>
-
       <section className="contact-section" id="contact">
         <div className="contact-copy reveal" data-reveal>
           <span className="section-index">04 / CONTACT</span>
-          <h2>
-            下一场，
-            <br />
-            一起制造现场。
-          </h2>
+          <h2>联系</h2>
         </div>
 
         <div className="contact-action reveal" data-reveal>
@@ -530,7 +368,6 @@ export default function Home() {
                 <p>192 3056 7541</p>
               </a>
             </div>
-            <small>合作邀约 / 现场视觉演出</small>
           </div>
           <a className="magnetic-link" href="#top">
             <span>BACK TO TOP</span>
@@ -541,7 +378,6 @@ export default function Home() {
 
       <footer>
         <span>VJ 小志 © 2026</span>
-        <span>LIVE VISUAL ARTIST</span>
         <span>徐志杰 / PORTFOLIO</span>
       </footer>
     </main>
