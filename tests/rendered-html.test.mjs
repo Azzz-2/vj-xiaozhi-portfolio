@@ -32,9 +32,9 @@ test("server-renders the current VJ portfolio", async () => {
   assert.match(html, /VJ 小志/);
   assert.match(html, /徐志杰/);
   assert.match(html, /LIVE VISUAL ARTIST/);
-  assert.match(html, /徐志杰 \/ VJ 小志/);
+  assert.match(html, /艺名：VJ 小志/);
   assert.match(html, /<dt>年龄<\/dt><dd>21<\/dd>/);
-  assert.match(html, /3 YEARS/);
+  assert.match(html, /<dt>工作经验<\/dt><dd>3 年<\/dd>/);
   assert.match(html, /profile\/profile-01\.jpg/);
   assert.match(html, /azzz4333/);
   assert.match(html, /tel:19230567541/);
@@ -43,7 +43,7 @@ test("server-renders the current VJ portfolio", async () => {
   assert.doesNotMatch(html, /页面视觉控制|切换为 cyan|ENERGY MAX/);
   assert.doesNotMatch(
     html,
-    /一段短 Demo|我的工作不是简单地播放素材|用节奏、光影与画面|REAL-TIME ENERGY|THEY SHOULD/,
+    /一段短 Demo|我的工作不是简单地播放素材|用节奏、光影与画面|REAL-TIME ENERGY|THEY SHOULD|向下探索/,
   );
   assert.doesNotMatch(html, /Your site is taking shape|Building your site/);
 });
